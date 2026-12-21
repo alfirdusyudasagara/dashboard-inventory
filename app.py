@@ -6,31 +6,32 @@ import plotly.graph_objects as go
 st.set_page_config(page_title="DISCONTINUE NASIONAL", layout="wide")
 st.markdown("""
 <style>
-.stApp { background-color: #F1F1F1; }
+.stApp { background-color: #F4F5F7; }
 section[data-testid="stSidebar"] { background-color: white; border-right: 1px solid #EEEEEE; }
-.top-logo { display:flex; align-items:baseline; gap:14px; padding: 6px 4px 10px 4px; }
-.azko-logo { font-size:42px; font-weight:900; color:#E30613; line-height:1; text-transform:uppercase; }
-.top-company { font-size:16px; color:#777777; }
-.banner { background: linear-gradient(90deg, #E30613 0%, #C4000F 100%); color:white; border-radius:14px; padding:20px 24px; display:flex; gap:28px; align-items:center; flex-wrap:wrap; box-shadow: 0 6px 18px rgba(227,6,19,0.25); margin-bottom:10px; }
-.banner-title { font-size:30px; font-weight:800; line-height:1; }
-.banner-sub { font-size:13px; letter-spacing:4px; font-style:italic; opacity:0.95; margin-top:4px; }
-.banner-item { border-left:1px solid rgba(255,255,255,0.35); padding-left:18px; min-width:150px; }
-.banner-label { font-size:11px; opacity:0.9; }
-.banner-value { font-size:15px; font-weight:700; margin-top:2px; }
-.status-row { display:flex; justify-content:space-between; font-size:12px; color:#666666; margin:6px 2px 14px 2px; }
+.top-logo { display:flex; align-items:center; gap:14px; padding: 10px 4px 14px 4px; }
+.azko-logo{font-family:Poppins,'Arial Black',sans-serif; font-size:44px; font-weight:900; color:#E30613; line-height:1; letter-spacing:-1px; text-transform:none; background: linear-gradient(90deg,#E30613,#FF4D4D); -webkit-background-clip:text; -webkit-text-fill-color:#E30613; }
+.top-company{margin-top:8px; font-size:15px; color:#888; font-weight:600; }
+.banner { background: linear-gradient(135deg, #E30613 0%, #B3000F 55%, #7A000A 100%); color:white; border-radius:20px; padding:24px 28px; display:flex; gap:20px; align-items:center; flex-wrap:wrap; box-shadow: 0 12px 30px rgba(227,6,19,0.28); margin-bottom:10px; border:1px solid rgba(255,255,255,0.15); }
+.banner-title { font-size:34px; font-weight:900; line-height:1; letter-spacing:1px; }
+.banner-sub { font-size:14px; letter-spacing:6px; font-weight:700; opacity:0.95; margin-top:6px; }
+.banner-update { display:inline-block; margin-top:10px; background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.35); padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; letter-spacing:0.3px; }
+.banner-item { background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.18); border-radius:14px; padding:12px 16px; min-width:150px; backdrop-filter: blur(4px); }
+.banner-label { font-size:11px; opacity:0.9; letter-spacing:1px; font-weight:700; }
+.banner-value { font-size:16px; font-weight:800; margin-top:4px; }
+.status-row { display:flex; justify-content:space-between; font-size:12px; color:#666; margin:8px 4px 14px 4px; }
 .dot { color:#00B67A; font-size:16px; }
-.section-header { background:#E30613; color:white; font-weight:800; font-size:15px; padding:10px 16px; border-radius:10px 10px 0px 0px; margin-top:18px; }
-.section-body { background:white; border-radius:0px 0px 12px 12px; padding:16px; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
-.kpi-red { background:#E30613; color:white; border-radius:14px; padding:18px; min-height:110px; }
-.kpi-teal { background:#0E9A8B; color:white; border-radius:14px; padding:18px; min-height:110px; }
-.kpi-purple { background:#8E24C9; color:white; border-radius:14px; padding:18px; min-height:110px; }
-.kpi-label2 { font-size:12px; font-weight:700; opacity:0.95; }
-.kpi-value2 { font-size:22px; font-weight:800; margin-top:12px; }
-.penurunan-card { background:#1A1A1A; color:white; border-radius:14px; padding:16px 20px; margin-top:12px; }
+.section-header { background: linear-gradient(90deg,#E30613,#C4000F); color:white; font-weight:800; font-size:15px; letter-spacing:0.5px; padding:12px 18px; border-radius:14px 14px 0px 0px; margin-top:20px; box-shadow: 0 4px 12px rgba(227,6,19,0.18); }
+.section-body { background:white; border-radius:0px 0px 16px 16px; padding:18px; box-shadow:0 4px 16px rgba(0,0,0,0.06); border:1px solid #EEEEEE; border-top:none; }
+.kpi-red { background: linear-gradient(135deg,#E30613,#FF3B30); color:white; border-radius:18px; padding:20px; min-height:115px; box-shadow:0 8px 20px rgba(227,6,19,0.25); }
+.kpi-teal { background: linear-gradient(135deg,#0E9A8B,#12C2A8); color:white; border-radius:18px; padding:20px; min-height:115px; box-shadow:0 8px 20px rgba(14,154,139,0.25); }
+.kpi-purple { background: linear-gradient(135deg,#8E24C9,#B04DFF); color:white; border-radius:18px; padding:20px; min-height:115px; box-shadow:0 8px 20px rgba(142,36,201,0.25); }
+.kpi-label2 { font-size:12px; font-weight:800; letter-spacing:1px; opacity:0.95; }
+.kpi-value2 { font-size:24px; font-weight:900; margin-top:14px; }
+.penurunan-card { background: linear-gradient(135deg,#1A1A1A,#333); color:white; border-radius:16px; padding:16px 20px; margin-top:12px; box-shadow:0 6px 16px rgba(0,0,0,0.2); }
 .penurunan-card b { color:#FF6B6B; }
 </style>
 """, unsafe_allow_html=True)
-st.markdown("""<div class="top-logo"><div class="azko-logo">AZ<span>•</span>KO</div><div class="top-company">PT. Aspirasi Hidup Indonesia, Tbk</div></div>""", unsafe_allow_html=True)
+st.markdown("""<div class="top-logo"><div class="azko-logo"><span style="font-size:60px;letter-spacing:1px">az</span><span style="font-size:34px;vertical-align:middle">•</span>KO</div><div class="top-company">PT. Aspirasi Hidup Indonesia, Tbk</div></div>""", unsafe_allow_html=True)
 
 FILTERS = ["Periode", "GM", "AM", "Store", "Territory", "City", "World", "Dept Group", "Batch"]
 MONTH_ID = {1:"Januari",2:"Februari",3:"Maret",4:"April",5:"Mei",6:"Juni",7:"Juli",8:"Agustus",9:"September",10:"Oktober",11:"November",12:"Desember"}
@@ -81,7 +82,7 @@ def load_sheet(uploaded_bytes, sheet_name):
         df["_terr_tmp"] = terr_raw
         df["_city_tmp"] = city_raw
         valid = df[(df["_terr_tmp"]!="") & (df["_terr_tmp"].str.lower()!="nan")]
-        mapping_city = valid.groupby("_city_tmp")["_terr_tmp"].agg(lambda x: x.mode().iloc[0] if not x.mode().empty else x.iloc[0]).to_dict()
+        mapping_city = valid.groupby("_city_tmp")["_terr_tmp"].agg(lambda x: x.mode().iloc[0] if not x.mode().empty else x.iloc[0]).to_dict(); mapping_city.update({"KAB. JAYAPURA": "MALUKU - PAPUA"}); mapping_city.update({"KAB. JAYAPURA": "MALUKU - PAPUA"})
         is_terr_blank = (terr_raw=="") | (terr_raw.str.lower()=="nan")
         df.loc[is_terr_blank, "Territory"] = city_raw[is_terr_blank].map(mapping_city)
         df = df.drop(columns=["_terr_tmp","_city_tmp"])
@@ -251,7 +252,7 @@ def render(df, label):
         elif group_by == "Territory":
             def get_coord(name):
                 u = str(name).upper()
-                mapping = [("JABODETABEK", (-6.2,106.8)), ("JAKARTA", (-6.2,106.8)), ("BANTEN", (-6.4,106.1)), ("JAWA BARAT", (-6.9,107.6)), ("JAWA TENGAH", (-7.0,110.4)), ("JAWA TIMUR", (-7.3,112.7)), ("SUMATERA UTARA", (3.6,98.7)), ("SUMUT", (3.6,98.7)), ("MEDAN", (3.6,98.7)), ("SUMATERA BARAT", (-0.9,100.4)), ("SUMBAR", (-0.9,100.4)), ("SUMATERA SELATAN", (-3.0,104.8)), ("SUMSEL", (-3.0,104.8)), ("LAMPUNG", (-5.4,105.3)), ("RIAU", (0.5,101.4)), ("KALIMANTAN BARAT", (0.0,109.3)), ("KALBAR", (0.0,109.3)), ("KALIMANTAN TENGAH", (-2.2,113.9)), ("KALTENG", (-2.2,113.9)), ("KALIMANTAN SELATAN", (-3.3,114.6)), ("KALSEL", (-3.3,114.6)), ("KALIMANTAN TIMUR", (0.5,117.1)), ("KALTIM", (0.5,117.1)), ("KALIMANTAN UTARA", (3.0,117.5)), ("KALTARA", (3.0,117.5)), ("SULAWESI UTARA", (1.5,124.8)), ("SULUT", (1.5,124.8)), ("SULAWESI SELATAN", (-5.1,119.4)), ("SULSEL", (-5.1,119.4)), ("SULAWESI TENGAH", (-1.2,120.4)), ("SULTENG", (-1.2,120.4)), ("BALI", (-8.4,115.2)), ("NUSA TENGGARA BARAT", (-8.6,116.1)), ("NTB", (-8.6,116.1)), ("NUSA TENGGARA TIMUR", (-10.2,123.5)), ("NTT", (-10.2,123.5)), ("MALUKU", (-3.2,128.2)), ("PAPUA BARAT", (-1.8,133.0)), ("PAPUA", (-3.5,136.0)), ("SUMATERA", (0.5,102.0)), ("KALIMANTAN", (0.5,114.0)), ("SULAWESI", (-2.0,121.0)), ("JAWA", (-7.5,110.0))]
+                mapping = [("JABODETABEK", (-6.2,106.8)), ("JAKARTA", (-6.2,106.8)), ("BANTEN", (-6.4,106.1)), ("JAWA BARAT", (-6.9,107.6)), ("JAWA TENGAH", (-7.0,110.4)), ("JAWA TIMUR", (-7.3,112.7)), ("SUMATERA UTARA", (3.6,98.7)), ("SUMUT", (3.6,98.7)), ("BATAM", (1.13,104.03)), ("MEDAN", (3.6,98.7)), ("SUMATERA BARAT", (-0.9,100.4)), ("SUMBAR", (-0.9,100.4)), ("SUMATERA SELATAN", (-3.0,104.8)), ("SUMSEL", (-3.0,104.8)), ("LAMPUNG", (-5.4,105.3)), ("RIAU", (0.5,101.4)), ("KALIMANTAN BARAT", (0.0,109.3)), ("KALBAR", (0.0,109.3)), ("KALIMANTAN TENGAH", (-2.2,113.9)), ("KALTENG", (-2.2,113.9)), ("KALIMANTAN SELATAN", (-3.3,114.6)), ("KALSEL", (-3.3,114.6)), ("KALIMANTAN TIMUR", (0.5,117.1)), ("KALTIM", (0.5,117.1)), ("KALIMANTAN UTARA", (3.0,117.5)), ("KALTARA", (3.0,117.5)), ("SULAWESI UTARA", (1.5,124.8)), ("SULUT", (1.5,124.8)), ("SULAWESI SELATAN", (-5.1,119.4)), ("SULSEL", (-5.1,119.4)), ("SULAWESI TENGAH", (-1.2,120.4)), ("SULTENG", (-1.2,120.4)), ("BALI", (-8.4,115.2)), ("NUSA TENGGARA BARAT", (-8.6,116.1)), ("NTB", (-8.6,116.1)), ("NUSA TENGGARA TIMUR", (-10.2,123.5)), ("NTT", (-10.2,123.5)), ("MALUKU", (-3.2,128.2)), ("PAPUA BARAT", (-1.8,133.0)), ("PAPUA", (-3.5,136.0)), ("SUMATERA", (0.5,102.0)), ("KALIMANTAN", (0.5,114.0)), ("SULAWESI", (-2.0,121.0)), ("JAWA", (-7.5,110.0))]
                 for kw, coord in mapping:
                     if kw in u:
                         return coord
@@ -274,7 +275,7 @@ def render(df, label):
                 sizes = [12 + 38 * ((v/maxv)**0.5 if maxv else 0) for v in vals]
                 hover = [f"{r['Kategori']}<br>Value: {fmt_rp(r['Value'])}<br>Qty: {fmt_num(r['Qty'])}<br>SKU: {fmt_num(r['SKU'])}<br>% Penurunan Value: {fmt_pct(r['% Penurunan Value'])}" for r, _ in mapped]
                 fig_map = go.Figure(go.Scattergeo(lon=lons, lat=lats, mode="markers+text", text=[str(r["Kategori"]) for r, _ in mapped], textposition="top center", textfont=dict(size=10, color="white"), hovertext=hover, hoverinfo="text", marker=dict(size=sizes, sizemode="area", sizemin=8, color="white", line=dict(color="#7A0000", width=2))))
-                fig_map.update_layout(title="Peta Indonesia per Territory - Besar titik sesuai Value", geo=dict(scope="asia", center=dict(lat=-2.5, lon=118), projection_scale=3.2, showland=True, landcolor="#E30613", subunitcolor="white", countrycolor="white", showcountries=True, coastlinecolor="white", showocean=True, oceancolor="white", bgcolor="white"))
+                fig_map.update_layout(title="Peta Indonesia per Territory - Besar titik sesuai Value", height=750, geo=dict(scope="asia", center=dict(lat=-2.5, lon=118), projection_scale=3.6, showland=True, landcolor="#E30613", subunitcolor="white", countrycolor="white", showcountries=True, coastlinecolor="white", showocean=True, oceancolor="white", bgcolor="white"))
                 st.plotly_chart(fig_map, use_container_width=True)
             else:
                 st.info("Belum ada Territory yang cocok sama titik peta.")
@@ -286,7 +287,7 @@ def render(df, label):
     st.markdown('</div>', unsafe_allow_html=True)
 
 st.sidebar.header("Upload Sumber Data")
-uploaded = st.sidebar.file_uploader("Upload Excel (Inventory & Sales)", type=["xlsx"])
+uploaded = None #("Upload Excel (Inventory & Sales)", type=["xlsx"])
 df_inv = df_sales = None
 b = None
 if uploaded:
